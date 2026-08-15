@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>100% funcionality</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-bg': '#000000',
+            'card-bg': 'rgba(15, 5, 6, 0.90)',
+            'roblox-red': '#FF1E27',
+            'deep-red': '#B91C1C',
+            'neon-crimson': '#FF0033',
+            'border-red': '#3F1214',
+          },
+          animation: {
+            'gradient-x': 'gradient-x 3s ease infinite',
+            'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            'gradient-x': {
+              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+            },
+            'pulse-glow': {
+              '0%, 100%': { opacity: 1, filter: 'drop-shadow(0 0 15px rgba(255, 30, 39, 0.8))' },
+              '50%': { opacity: 0.8, filter: 'drop-shadow(0 0 25px rgba(185, 28, 28, 0.9))' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dark-bg text-gray-100 min-h-screen flex items-center justify-center font-sans antialiased relative overflow-hidden">
+
+  <!-- Canvas de Partículas Vermelhas Flutuantes -->
+  <canvas id="particlesCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Red Glow Blobs Background -->
+  <div class="absolute -top-20 -left-20 w-96 h-96 bg-roblox-red/15 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-deep-red/20 rounded-full blur-[140px] pointer-events-none"></div>
+
+  <!-- Main Card -->
+  <div class="bg-card-bg backdrop-blur-xl p-8 rounded-2xl shadow-[0_0_60px_rgba(255,0,51,0.2)] max-w-xl w-full border border-border-red relative z-10 transition-all">
+    
+    <!-- Header: Title & Social Links (YouTube + Discord) -->
+    <div class="flex items-start justify-between mb-2 gap-2 flex-wrap">
+      <h1 class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-roblox-red via-neon-crimson to-red-600 tracking-wide">
+        Refresh Cookie
+      </h1>
+
+      <!-- Social Media Buttons -->
+      <div class="flex items-center gap-2">
+        <!-- YouTube Link -->
+        <a 
+          href="https://pt.anotepad.com/note/read/2hwrngmc" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="flex items-center gap-1.5 bg-red-950/40 border border-red-800/50 hover:border-roblox-red px-3 py-1.5 rounded-lg text-xs font-bold text-gray-300 hover:text-white transition-all duration-300 transform hover:scale-105 shadow-[0_0_10px_rgba(255,30,39,0.2)] group"
+          title="Creator YouTube"
+        >
+          <svg class="w-4 h-4 fill-current text-roblox-red group-hover:text-neon-crimson transition-colors" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span>Creator</span>
+        </a>
+
+        <!-- Discord Link -->
+        <a 
+          href="https://pt.anotepad.com/note/read/fiq3esn8" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="flex items-center gap-1.5 bg-red-950/40 border border-red-800/50 hover:border-roblox-red px-3 py-1.5 rounded-lg text-xs font-bold text-gray-300 hover:text-white transition-all duration-300 transform hover:scale-105 shadow-[0_0_10px_rgba(255,30,39,0.2)] group"
+          title="Join Discord"
+        >
+          <svg class="w-4 h-4 fill-current text-roblox-red group-hover:text-neon-crimson transition-colors" viewBox="0 0 24 24">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Discord</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="text-gray-400 mb-6 text-sm font-medium">Refresh ROBLOX cookie to bypass IP Lock and Removr email cadastrado and nunber.</p>
+    
+    <form id="simulateForm" class="space-y-6">
+      
+      <!-- Cookie Input Field -->
+      <div>
+        <div class="relative group">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400 group-focus-within:text-roblox-red transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/></svg>
+          </span>
+          <input 
+            type="text" 
+            id="cookieInput"
+            placeholder="Enter Cookie 🍪 FFA - FI2HG7U2KGEU2JDVWJEJ71WKXNSHD8" 
+            class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-black/80 border border-border-red text-gray-100 text-sm focus:outline-none focus:border-roblox-red focus:ring-2 focus:ring-roblox-red/40 transition-all duration-300 shadow-inner"
+            required
+          />
+        </div>
+        <!-- Validation Error Message -->
+        <p id="cookieError" class="hidden text-red-500 text-xs font-semibold mt-2 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Incorrect passkey. Field must contain exactly 30 characters.
+        </p>
+      </div>
+
+      <!-- Checkbox Toggle -->
+      <div class="flex items-center space-x-3 cursor-pointer select-none group" id="toggleCheckbox">
+        <input type="checkbox" id="userInfoCheck" class="hidden" />
+        <div id="customBox" class="size-6 rounded-lg border-2 border-roblox-red/80 bg-black/80 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-roblox-red shadow-[0_0_10px_rgba(255,30,39,0.3)]">
+          <svg id="checkIcon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <span class="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-roblox-red to-neon-crimson uppercase tracking-wider">
+          USER INFORMATION
+        </span>
+      </div>
+
+      <!-- Password Field (Hidden by default) -->
+      <div id="passwordContainer" class="hidden transition-all duration-300 transform opacity-0 translate-y-[-10px]">
+        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Enter your password to confirm:</label>
+        <input 
+          type="password" 
+          id="passwordInput"
+          placeholder="Your password..." 
+          class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-border-red text-gray-100 text-sm focus:outline-none focus:border-roblox-red focus:ring-2 focus:ring-roblox-red/40 transition-all duration-300 shadow-inner"
+        />
+      </div>
+
+      <!-- Red Animated Refresh Button -->
+      <button 
+        type="submit" 
+        class="relative w-full py-4 rounded-xl font-black text-white text-lg tracking-wide uppercase overflow-hidden transition-all duration-300 transform hover:scale-[1.02] active:scale-95 bg-gradient-to-r from-roblox-red via-neon-crimson to-deep-red animate-gradient-x animate-pulse-glow shadow-[0_0_25px_rgba(255,30,39,0.6)] border border-red-400/30"
+      >
+        <span class="relative z-10 flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          Refresh Now
+        </span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Loading Modal -->
+  <div id="loadingModal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center z-50 transition-opacity">
+    <div class="bg-card-bg border border-border-red p-8 rounded-2xl shadow-[0_0_40px_rgba(255,30,39,0.3)] flex flex-col items-center space-y-4 max-w-xs w-full text-center relative overflow-hidden">
+      <div class="w-12 h-12 border-4 border-roblox-red border-t-red-900 rounded-full animate-spin shadow-[0_0_15px_rgba(255,30,39,0.6)]"></div>
+      <div>
+        <p id="modalStatusText" class="text-white font-bold text-lg">Verifying Cookie 🍪...</p>
+        <p class="text-xs text-gray-400 mt-1">Please wait for system response</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Floating Red Particles Background Animation ---
+    const canvas = document.getElementById('particlesCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = [];
+    const particleCount = 65;
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 3.5 + 1;
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = (Math.random() - 0.5) * 0.8;
+        this.alpha = Math.random() * 0.6 + 0.2;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 30, 39, ${this.alpha})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = '#FF1E27';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // --- Form & Validation Logic ---
+    const toggleCheckbox = document.getElementById('toggleCheckbox');
+    const userInfoCheck = document.getElementById('userInfoCheck');
+    const customBox = document.getElementById('customBox');
+    const checkIcon = document.getElementById('checkIcon');
+    const passwordContainer = document.getElementById('passwordContainer');
+    const passwordInput = document.getElementById('passwordInput');
+    
+    const simulateForm = document.getElementById('simulateForm');
+    const cookieInput = document.getElementById('cookieInput');
+    const cookieError = document.getElementById('cookieError');
+    const loadingModal = document.getElementById('loadingModal');
+    const modalStatusText = document.getElementById('modalStatusText');
+
+    function validateCookie() {
+      const val = cookieInput.value.trim();
+      if (val.length !== 30 && val.length > 0) {
+        cookieError.classList.remove('hidden');
+        cookieInput.classList.add('border-red-500', 'focus:ring-red-500/40');
+        cookieInput.classList.remove('border-border-red', 'focus:border-roblox-red');
+        return false;
+      } else {
+        cookieError.classList.add('hidden');
+        cookieInput.classList.remove('border-red-500', 'focus:ring-red-500/40');
+        cookieInput.classList.add('border-border-red', 'focus:border-roblox-red');
+        return true;
+      }
+    }
+
+    cookieInput.addEventListener('input', validateCookie);
+
+    toggleCheckbox.addEventListener('click', () => {
+      userInfoCheck.checked = !userInfoCheck.checked;
+      
+      if (userInfoCheck.checked) {
+        customBox.classList.add('bg-roblox-red', 'border-roblox-red');
+        checkIcon.classList.remove('hidden');
+        passwordContainer.classList.remove('hidden');
+        setTimeout(() => {
+          passwordContainer.classList.remove('opacity-0', 'translate-y-[-10px]');
+        }, 10);
+        passwordInput.setAttribute('required', 'true');
+      } else {
+        customBox.classList.remove('bg-roblox-red', 'border-roblox-red');
+        checkIcon.classList.add('hidden');
+        passwordContainer.classList.add('opacity-0', 'translate-y-[-10px]');
+        setTimeout(() => {
+          passwordContainer.classList.add('hidden');
+        }, 300);
+        passwordInput.removeAttribute('required');
+      }
+    });
+
+    simulateForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (cookieInput.value.trim().length !== 30) {
+        validateCookie();
+        return;
+      }
+
+      loadingModal.classList.remove('hidden');
+      loadingModal.classList.add('flex');
+      modalStatusText.innerText = "Verifying...";
+
+      setTimeout(() => {
+        modalStatusText.innerText = "Connection failed.";
+        
+        setTimeout(() => {
+          loadingModal.classList.add('hidden');
+          loadingModal.classList.remove('flex');
+          alert("Simulation completed: No data was processed or sent.");
+        }, 1200);
+
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
